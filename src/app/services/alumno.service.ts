@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
 import { Alumno } from '../models/alumno';
 import { Observable } from 'rxjs';
 
@@ -31,5 +31,12 @@ export class AlumnoService {
 
   public eliminar(id: number): Observable<void> {
     return this.http.delete<void>(this.baseEndpoint + '/' + id);
+  }
+
+  public listarPageable(page: string, size: string): Observable<any> {
+    const params = new HttpParams()
+                      .set('page', page)
+                      .set('size', size);
+    return this.http.get<any>(`${this.baseEndpoint}/pagina`, {params: params});
   }
 }
